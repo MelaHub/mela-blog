@@ -1,0 +1,25 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getLetters, formatDate } from '../../letters';
+
+export async function getStaticPaths() {
+  const letters = await getLetters();
+  return letters.map((letter) => ({ params: { id: letter.id }, props: { letter } }));
+}
+
+const { letter } = Astro.props;
+const { title, description, date, place, draft } = letter.data;
+const { Content } = await render(letter);
+---
+<Base title={title} description={description}>
+  <main class="page">
+    <article class="post">
+      <p class="date">{place}, {formatDate(date, 'long')} {date.getUTCFullYear()}{draft && <span class="draft"> (draft)</span>}</p>
+      <h1>{title}</h1>
+      <Content />
+      <p class="hand name">Mela</p>
+      <p><a href="/#letters">Back to all the letters</a></p>
+    </article>
+  </main>
+</Base>

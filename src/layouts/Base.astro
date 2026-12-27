@@ -1,0 +1,32 @@
+---
+import '@fontsource/la-belle-aurore/latin-400.css';
+import '@fontsource/gowun-batang/latin-400.css';
+import '../styles/global.css';
+import Apple from '../components/Apple.astro';
+
+const { title, description } = Astro.props;
+const fullTitle = title ? `${title} | Mela` : 'Mela';
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body>
+    <header>
+      <a class="home" href="/"><Apple />Mela</a>
+      <nav aria-label="Main"><a href="/#letters">Letters</a><a href="/about/">About me</a></nav>
+    </header>
+    <slot />
+  </body>
+</html>

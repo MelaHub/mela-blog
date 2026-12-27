@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Scene from '../components/Scene.astro';
+import Doodle from '../components/Doodle.astro';
+import { getLetters, formatDate } from '../letters';
+
+const letters = await getLetters();
+---
+<Base description="Letters from Mela, about leading engineers, building odd things and being a mom.">
+  <Scene />
+  <main class="page">
+    <section class="hello">
+      <h1>Hello, I'm Mela.</h1>
+      <p>By day I lead engineers. On weekends I build odd things. The rest of the time I'm somebody's mom, and I'm writing it all down before I forget.</p>
+    </section>
+    <section id="letters" aria-label="Letters">
+      {letters.length === 0 && <p class="hand first">The first letter is on its way.</p>}
+      {letters.map(({ id, data }) => (
+        <a class="entry" href={`/letters/${id}/`}>
+          <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date, 'short')}</time>
+          <h2>{data.title}</h2>
+          <p>{data.description}{data.draft && <span class="draft"> draft</span>}</p>
+          {data.doodle && <Doodle name={data.doodle} />}
+        </a>
+      ))}
+    </section>
+    <section class="sign">
+      <p class="hand">I live in Milan, with a lemon tree on the loggia and a long list of concerts behind me. <a href="/about/">More about me</a>, or write to me on <a href="https://www.linkedin.com/in/pamelagotti/">LinkedIn</a>.</p>
+      <p class="hand name">Mela</p>
+    </section>
+  </main>
+</Base>
