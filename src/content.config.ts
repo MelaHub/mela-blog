@@ -9,7 +9,7 @@ const letters = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     place: z.string().default('Milan'),
-    doodle: z.enum(['ball', 'route', 'shoe', 'notebook']).optional(),
+    doodle: z.enum(['ball', 'route', 'shoe', 'notebook', 'pram']).optional(),
     draft: z.boolean().default(false),
   }),
 });
