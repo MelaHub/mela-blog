@@ -3,7 +3,6 @@ title: "Six months from here"
 description: "What I'm keeping from 2026, and why I can't write my goals for 2027."
 date: 2027-01-01
 doodle: notebook
-draft: true
 ---
 
 At the end of every year I look back at what I've done and I prepare a list of goals for the next one. This year looking back was the easy part, because I have a second brain looked after by my AI assistant that reminds me of everything I've been up to. The goals are where I got stuck. With AI the world goes faster and faster. When I try to decide what to write down for 2027 I realise that I can't see further than six months from here, and it's hard to choose goals for a year when I can only see half of it.
